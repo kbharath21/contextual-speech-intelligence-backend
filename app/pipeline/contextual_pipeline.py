@@ -1,7 +1,14 @@
 class ContextualPipeline:
-    def run(self, sentence: str):
+    MIN_TEXTS = 10
+
+    def run(self, texts: list[str]):
+        if len(texts) < self.MIN_TEXTS:
+            return {
+                "ready": False,
+                "contexts": []
+            }
+
         return {
-            "anchors_detected": False,
-            "topics": [],
-            "contexts": []
+            "ready": True,
+            "contexts": texts
         }
